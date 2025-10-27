@@ -1,0 +1,72 @@
+{% extends 'donor/base.html' %}
+
+{% block content %}
+<h2 style="color: #34495e; margin-bottom: 30px;">Blood Requests</h2>
+
+<div class="filter-form">
+    <form method="GET">
+        <div class="form-group">
+            <label>Filter by Blood Group</label>
+            <select name="blood_group">
+                <option value="">All Blood Groups</option>
+                <option value="A+" {% if selected_blood_group == 'A+' %}selected{% endif %}>A+</option>
+                <option value="A-" {% if selected_blood_group == 'A-' %}selected{% endif %}>A-</option>
+                <option value="B+" {% if selected_blood_group == 'B+' %}selected{% endif %}>B+</option>
+                <option value="B-" {% if selected_blood_group == 'B-' %}selected{% endif %}>B-</option>
+                <option value="AB+" {% if selected_blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                <option value="AB-" {% if selected_blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                <option value="O+" {% if selected_blood_group == 'O+' %}selected{% endif %}>O+</option>
+                <option value="O-" {% if selected_blood_group == 'O-' %}selected{% endif %}>O-</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">Filter</button>
+    </form>
+</div>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>Requester</th>
+                <th>Blood Group</th>
+                <th>Hospital</th>
+                <th>City</th>
+                <th>Units Required</th>
+                <th>Urgency</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request.requester_name }}</td>
+                <td><strong style="color: #e74c3c;">{{ request.blood_group }}</strong></td>
+                <td>{{ request.hospital_name }}</td>
+                <td>{{ request.city }}</td>
+                <td>{{ request.units_required }}</td>
+                <td>
+                    {% if request.urgency == 'High' %}
+                        <span style="color: #e74c3c; font-weight: bold;">High</span>
+                    {% elif request.urgency == 'Medium' %}
+                        <span style="color: #f39c12;">Medium</span>
+                    {% else %}
+                        <span style="color: #27ae60;">Low</span>
+                    {% endif %}
+                </td>
+                <td>{{ request.requester_contact }}</td>
+                <td>{{ request.requester_email }}</td>
+                <td>{{ request.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align: center; padding: 40px;">
+                    <p style="color: #7f8c8d;">No blood requests found.</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

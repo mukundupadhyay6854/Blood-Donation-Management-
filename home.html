@@ -1,0 +1,53 @@
+{% extends 'donor/base.html' %}
+
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_donors }}</h3>
+        <p>Registered Donors</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ available_donors }}</h3>
+        <p>Available Donors</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ pending_requests }}</h3>
+        <p>Pending Requests</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_blood_groups }}</h3>
+        <p>Blood Groups</p>
+    </div>
+</div>
+
+<div style="text-align: center; padding: 40px;">
+    <h2 style="color: #34495e; margin-bottom: 20px;">Welcome to Blood Donation Management System</h2>
+    <p style="font-size: 1.2em; color: #7f8c8d; margin-bottom: 40px;">
+        Blood donation is essential for people in urgent need. This system helps connect patients with donors quickly and efficiently.
+    </p>
+    
+    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <a href="{% url 'donor_list' %}" class="btn">Find Donors</a>
+        <a href="{% url 'register_donor' %}" class="btn btn-secondary">Become a Donor</a>
+        <a href="{% url 'create_blood_request' %}" class="btn">Request Blood</a>
+    </div>
+</div>
+
+<div style="background: #ecf0f1; padding: 30px; border-radius: 10px; margin-top: 40px;">
+    <h3 style="color: #34495e; margin-bottom: 20px;">How It Works</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="padding: 20px; background: white; border-radius: 5px;">
+            <h4 style="color: #e74c3c; margin-bottom: 10px;">1. Register as Donor</h4>
+            <p>Create your profile and let others know you're available to donate blood.</p>
+        </div>
+        <div style="padding: 20px; background: white; border-radius: 5px;">
+            <h4 style="color: #e74c3c; margin-bottom: 10px;">2. Find Donors</h4>
+            <p>Search for donors by blood group and city when you need blood.</p>
+        </div>
+        <div style="padding: 20px; background: white; border-radius: 5px;">
+            <h4 style="color: #e74c3c; margin-bottom: 10px;">3. Request Blood</h4>
+            <p>Submit a blood request with your details and hospital information.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
